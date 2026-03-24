@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Resmi GPT Baithani - Denpasar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #FFFFFF;
+            --text-color: #1a1a1a;
+            --primary-color: #4A0E78; 
+            --accent-color: #D4AF37;  
+            --section-bg: #FDFBFF;
+            --card-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            --transition-smooth: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); /* Ultra Smooth Transition */
+        }
+
+        .dark-mode {
+            --bg-color: #121212;
+            --text-color: #E0E0E0;
+            --primary-color: #BB86FC;
+            --section-bg: #1A1A1A;
+            --card-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        html { scroll-behavior: smooth; }
+        
+        /* Global Transition for Smooth Dark Mode */
+        body, header, section, div, footer, .card, .schedule-card, input, textarea, td, .visi-misi-card img {
+            transition: var(--transition-smooth);
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Animations --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Navbar */
+        header {
+            background-color: var(--bg-color);
+            padding: 1rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        .logo { color: var(--primary-color); font-family: var(--font-heading); font-size: 1.8rem; text-decoration: none; font-weight: 700; }
+        .logo span { color: var(--accent-color); }
+        
+        nav a { color: var(--text-color); text-decoration: none; margin-left: 25px; font-weight: 500; font-size: 0.95rem; transition: var(--transition-smooth); }
+        nav a:hover { color: var(--primary-color); }
+        
+        #theme-toggle {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-left: 20px;
+            transition: var(--transition-smooth);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
+                        url('https://rumahibadah.kemenagbali.com//assets/img/287.jpeg') center/cover;
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 15%;
+        }
+        .hero h1 { font-family: var(--font-heading); font-size: 4rem; color: var(--accent-color); margin-bottom: 20px; }
+
+        /* --- Visi Misi Section (Perbaikan dengan Gambar) --- */
+        .visi-misi-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-top: 3rem;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .visi-misi-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            text-align: left;
+        }
+
+        /* Membalik kolom untuk baris Misi agar bervariasi */
+        .visi-misi-row.misi {
+            direction: rtl; /* Membalik grid secara visual */
+        }
+        .visi-misi-row.misi .visi-misi-text {
+            direction: ltr; /* Mengembalikan teks ke arah normal */
+        }
+
+        .visi-misi-text h3 { color: var(--accent-color); font-size: 1.6rem; margin-top: 0; }
+        .visi-misi-card img {
+            width: 100%;
+            border-radius: 20px;
+            height: 300px;
+            object-fit: cover;
+            box-shadow: var(--card-shadow);
+            border: 2px solid var(--primary-color);
+        }
+        .dark-mode .visi-misi-card img { border-color: var(--accent-color); }
+
+        /* Section Global */
+        section { padding: 6rem 10%; text-align: center; }
+        .alt-bg { background-color: var(--section-bg); }
+        h2 { font-family: var(--font-heading); font-size: 2.8rem; color: var(--primary-color); margin-bottom: 1.5rem; }
+        .dark-mode h2 { color: var(--accent-color); }
+        .section-desc { max-width: 700px; margin: 0 auto 3rem auto; text-align: center; opacity: 0.8; }
+
+        /* Galeri Grid 3x3 */
+        .image-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .card { background: var(--bg-color); border-radius: 20px; box-shadow: var(--card-shadow); overflow: hidden; cursor: pointer; transition: var(--transition-smooth); }
+        .card:hover { transform: translateY(-10px); }
+        .card img { width: 100%; height: 230px; object-fit: cover; }
+        .card-content { padding: 1.5rem; text-align: left; }
+
+        /* Lightbox Gallery */
+        #lightbox { position: fixed; z-index: 2000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center; cursor: pointer; }
+        #lightbox img { max-width: 90%; max-height: 80%; border-radius: 10px; box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+
+        /* WhatsApp Floating */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition-smooth);
+        }
+        .whatsapp-float:hover { transform: scale(1.05); background-color: #1eb954; }
+
+        /* Form & Schedule */
+        .contact-card, .schedule-card { background: var(--bg-color); padding: 2.5rem; border-radius: 25px; box-shadow: var(--card-shadow); max-width: 700px; margin: 0 auto; text-align: left;}
+        .form-group { margin-bottom: 1.2rem; text-align: left; }
+        input, textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.1); background: var(--section-bg); color: var(--text-color); font-family: inherit; transition: var(--transition-smooth);}
+        .submit-btn { background: var(--primary-color); color: white; border: none; padding: 15px; border-radius: 10px; width: 100%; cursor: pointer; font-weight: 600; transition: var(--transition-smooth);}
+        .submit-btn:hover { background-color: var(--accent-color); color: #000; }
+
+        .schedule-table { width: 100%; border-collapse: collapse; text-align: left; }
+        .schedule-table td { padding: 15px; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .time { font-weight: 700; color: var(--primary-color); }
+
+        footer { background: #111; color: #888; padding: 3rem; text-align: center; }
+
+        /* Responsivitas */
+        @media (max-width: 992px) {
+            .image-container, .visi-misi-row { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 2.8rem; }
+            section { padding: 4rem 5%; }
+        }
+        @media (max-width: 768px) {
+        .visi-misi-row, .visi-misi-row.misi { grid-template-columns: 1fr; direction: ltr; }
+        .visi-misi-row.misi .visi-misi-text { direction: ltr; }
+        .visi-misi-card img { height: 250px; }
+        }
+        @media (max-width: 600px) {
+            .image-container { grid-template-columns: 1fr; }
+            nav { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="lightbox" onclick="this.style.display='none'">
+        <img id="lightbox-img" src="" alt="Popup View">
+    </div>
+
+    <a href="https://wa.me/6281932913416?text=Halo%20Admin%20GPT%20BaithaniDenpasar..." class="whatsapp-float" target="_blank">
+        <span>Chat WhatsApp</span>
+    </a>
+
+    <header>
+        <a href="#" class="logo">GPT <span>Baithani</span></a>
+        <nav>
+            <a href="#beranda">Beranda</a>
+            <a href="#visi-misi">Visi Misi</a>
+            <a href="#galeri">Pelayanan</a>
+            <a href="#jadwal">Jadwal</a>
+            <button id="theme-toggle" onclick="toggleTheme()">Mode 🌙</button>
+        </nav>
+    </header>
+
+    <section id="beranda" class="hero" style="padding: 0;">
+        <div class="reveal">
+            <h1>BAITHANI RUMAH KITA</h1>
+            <p>Yohanes 3:16 (TB)</p>
+            <p>"Karena begitu besar kasih Allah akan dunia ini, sehingga Ia telah mengaruniakan Anak-Nya yang tunggal</p>
+            <p>supaya setiap orang yang percaya kepadanya tidak binasa melainkan beroleh hidup yang kekal".</p>
+        </div>
+    </section>
+
+    <section id="visi-misi" class="alt-bg">
+        <div class="reveal">
+            <h2>Visi & Misi Kami</h2>
+            <p class="section-desc">Pondasi rohani GPT Baithani Denpasar dalam melayani Tuhan dan jemaat.</p>
+            
+            <div class="visi-misi-container">
+                <div class="visi-misi-row visi">
+                    <div class="visi-misi-text">
+                        <h3>Visi Utama</h3>
+                        <p>Menjadi jemaat yang berakar kuat dalam Firman Tuhan, bertumbuh secara holistik dalam Karakter Kristus, dan berbuah nyata bagi kemuliaan Nama-Nya di tengah kota Denpasar.</p>
+                    </div>
+                    <div class="visi-misi-card">
+                        <img src="https://www.baithanirumahkita.org/wp-content/uploads/elementor/thumbs/ProfPicGembala-r2sl14t09afqf5l365pbggj99tavz8px92qq615fuw.jpg" alt="Visi Berakar Firman">
+                    </div>
+                </div>
+
+                <div class="visi-misi-row misi">
+                    <div class="visi-misi-text">
+                        <h3>Misi Pelayanan</h3>
+                        <p>1. Memperlengkapi talenta dan memberdayakan karunia jemaat. <br>
+                        <p>2. Mempersiapkan jemaat melalui pemuridan dengan pengajaran Firman Tuhan yang berlandaskan Tabernakel dalam kuasa Roh Kudus.<br>
+                        <p>3. Meningkatkan sinergi antara Yayasan Margi Rahayu, Gembala Sidang, serta Majelis Gereja seluruh komponen jemaat.<br>
+                        <p>4. Memberitakan dan menjadi kabar baik dengan memanfaatkan ilmu pengetahuan dan teknologi secara bijak. </p>
+                    </div>
+                    <div class="visi-misi-card">
+                        <img src="https://www.baithanirumahkita.org/wp-content/uploads/2024/07/WhatsApp-Image-2024-06-23-at-13.53.31_18f2c4e7-edited-scaled.jpg" alt="Misi Melayani">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeri">
+        <div class="reveal">
+            <h2>Galeri Pelayanan</h2>
+            <p class="section-desc">Momen-momen indah saat kami bersama melayani dan memuji Tuhan. Klik gambar untuk memperbesar.</p>
+        </div>
+        <div class="image-container">
+            <div class="card reveal" onclick="openLightbox(this)"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRM2MVROJ3gvO3MLJoEgDO_wCcYCWqsraehIw&s"><div class="card-content"><h3>Ibadah Raya</h3><p>Kebersamaan dalam pujian khidmat.</p></div></div>
+            <div class="card reveal" style="transition-delay: 0.1s;" onclick="openLightbox(this)"><img src="https://balipolitika.com/wp-content/uploads/2024/04/takjillll.jpeg"><div class="card-content"><h3>Aksi Kasih</h3><p>Berbagi takjil wujud toleransi.</p></div></div>
+            <div class="card reveal" style="transition-delay: 0.2s;" onclick="openLightbox(this)"><img src="https://i.ytimg.com/vi/d7UeY-3rPxw/hq720.jpg"><div class="card-content"><h3>Next Gen</h3><p>Membangun iman generasi remaja dan muda.</p></div></div>
+            <div class="card reveal" onclick="openLightbox(this)"><img src="https://i.ytimg.com/vi/UF6VXlOxZhs/hq720.jpg"><div class="card-content"><h3>Praise & Worship</h3><p>Pelayanan talenta musik dan singer.</p></div></div>
+            <div class="card reveal" style="transition-delay: 0.1s;" onclick="openLightbox(this)"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrlroYOpdnLtit1sUYxL8X91nptbIzkZR1QQ&s"><div class="card-content"><h3>Sekolah Minggu</h3><p>Mencari wajah Tuhan sejak dini.</p></div></div>
+            <div class="card reveal" style="transition-delay: 0.2s;" onclick="openLightbox(this)"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRP_1AbAR11nAxkoWEBr6cHhEpplGaaq-JPcw&s"><div class="card-content"><h3>Pelayanan Luar</h3><p>Membawa terang bagi sesama di luar gedung gereja.</p></div></div>
+        </div>
+    </section>
+
+    <section id="jadwal" class="alt-bg">
+        <div class="reveal">
+            <h2>Jadwal Ibadah Minggu</h2>
+            <div class="schedule-card">
+                <table class="schedule-table">
+                    <tr><td class="time">06:30-08:30 WITA</td><td><strong>Ibadah Raya 1 & Sekolah Minggu</strong></td></tr>
+                    <tr><td class="time">09:30-11:30 WITA</td><td><strong>Ibadah Raya 2 & Sekolah Minggu</strong></td></tr>
+                    <tr><td class="time">17:00-19:00  WITA</td><td><strong>Ibadah Raya 3 & Sekolah Minggu</strong></td></tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak">
+        <div class="reveal">
+            <h2>Layanan Doa Privat</h2>
+            <p class="section-desc">Punya pokok doa yang ingin didoakan bersama? Silakan kirim pesan Anda kepada tim kami.</p>
+            <div class="contact-card">
+                <form id="prayerForm">
+                    <div class="form-group"><label>Nama</label><input type="text" placeholder="Nama Anda" required></div>
+                    <div class="form-group"><label>Pesan / Pokok Doa</label><textarea rows="4" placeholder="Tuliskan di sini..." required></textarea></div>
+                    <button type="submit" class="submit-btn">Kirim Permohonan</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="lokasi" class="alt-bg">
+        <div class="reveal">
+            <h2>Kunjungi Lokasi Kami</h2>
+            <p class="section-desc">Jl. Teuku Umar No.31, Dauh Puri Klod, Denpasar, Bali.</p>
+            <div class="map-container">
+                <iframe src="https://maps.google.com/?cid=14093145507327087700&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ1" width="100%" height="100%" frameborder="0" style="border:0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>GPT Baithani Denpasar</strong><br>
+        Jl. Teuku Umar No.31, Denpasar, Bali.<br>
+        © 2026 Melayani dengan Sepenuh Hati.</p>
+    </footer>
+
+    <script>
+        // Smooth Dark Mode Toggle
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const btn = document.getElementById('theme-toggle');
+            btn.innerHTML = document.body.classList.contains('dark-mode') ? 'Mode ☀️' : 'Mode 🌙';
+        }
+
+        // Scroll Animation (Reveal)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Lightbox Gallery
+        function openLightbox(element) {
+            const imgSrc = element.querySelector('img').src;
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        // Form Submit Alert
+        document.getElementById('prayerForm').onsubmit = function(e) {
+            e.preventDefault();
+            alert('Terima kasih. Permohonan doa Anda telah kami terima.');
+            this.reset();
+        }
+    </script>
+</body>
+</html>
